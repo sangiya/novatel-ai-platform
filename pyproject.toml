@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novatel-ai-platform"
+version = "1.0.0"
+description = "AI-assisted network operations: fault-event classification, incident correlation, root-cause analysis, runbook matching, and NOC health metrics"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Intended Audience :: Telecommunications Industry",
+    "Topic :: System :: Networking :: Monitoring",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.4", "pytest-cov==5.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
